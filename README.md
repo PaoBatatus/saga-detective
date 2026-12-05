@@ -2,6 +2,8 @@
 
 Plataforma interativa de investigação de crimes. O jogador escolhe um caso, interroga suspeitos (cada pergunta gasta horas do relógio), reúne pistas e, no fim, acusa o **culpado**, a **arma** e a **motivação**. A pontuação premia quem acerta e quem sobra com mais horas.
 
+Documento de análise do projeto (requisitos, casos de uso, modelo de dados, arquitetura e API): [docs/analise-saga-detective.pdf](docs/analise-saga-detective.pdf).
+
 Projeto final da disciplina TDS (UTFPR Santa Helena). Equipe Pedro Luca, turma CC7.
 
 O front-end Angular fica em outro repositório: `saga-detective-web` (veja o README dele).
