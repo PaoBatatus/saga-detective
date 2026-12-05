@@ -23,6 +23,8 @@ import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 import com.example.demo.service.exception.CasoInexistenteOuInativoException;
+import com.example.demo.service.exception.RecursoNaoEncontradoException;
+import com.example.demo.service.exception.RegraNegocioException;
 
 @ControllerAdvice
 public class SagaExceptionHandler extends ResponseEntityExceptionHandler {
@@ -84,6 +86,24 @@ public class SagaExceptionHandler extends ResponseEntityExceptionHandler {
 
         List<Erro> erros = Arrays.asList(new Erro(mensagemUsuario, mensagemDesenvolvedor));
         return handleExceptionInternal(ex, erros, new HttpHeaders(), HttpStatus.BAD_REQUEST, request);
+    }
+
+    @ExceptionHandler({ RegraNegocioException.class })
+    public ResponseEntity<Object> handleRegraNegocioException(RegraNegocioException ex, WebRequest request) {
+
+        List<Erro> erros = Arrays.asList(new Erro(ex.getMessage(), ex.toString()));
+        return handleExceptionInternal(ex, erros, new HttpHeaders(), HttpStatus.BAD_REQUEST, request);
+    }
+
+    @ExceptionHandler({ RecursoNaoEncontradoException.class })
+    public ResponseEntity<Object> handleRecursoNaoEncontradoException(RecursoNaoEncontradoException ex,
+            WebRequest request) {
+
+        String mensagemUsuario = messageSource.getMessage("recurso.nao-encontrado", null,
+                LocaleContextHolder.getLocale());
+
+        List<Erro> erros = Arrays.asList(new Erro(mensagemUsuario, ex.toString()));
+        return handleExceptionInternal(ex, erros, new HttpHeaders(), HttpStatus.NOT_FOUND, request);
     }
 
     private List<Erro> criarListaDeErros(BindingResult bindingResult) {

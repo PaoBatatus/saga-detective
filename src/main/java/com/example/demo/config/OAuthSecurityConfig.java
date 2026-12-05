@@ -55,6 +55,7 @@ public class OAuthSecurityConfig {
             .cors(Customizer.withDefaults())
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(HttpMethod.POST, "/oauth/token").permitAll()
+                .requestMatchers(HttpMethod.POST, "/usuarios").permitAll()
                 .requestMatchers(HttpMethod.DELETE, "/tokens/revoke").permitAll()
                 .anyRequest().authenticated())
             .oauth2ResourceServer(oauth -> oauth
